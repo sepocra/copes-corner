@@ -1,5 +1,5 @@
 ---
-title: The Myth of I'm Good
+title: The I'm Good Myth
 description: Easily overlooked, easily recognised
 pubDate: 2026-12-07
 ---
