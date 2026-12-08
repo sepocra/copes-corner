@@ -1,7 +1,7 @@
 ---
 title: The I'm Good Myth
 description: Easily overlooked, easily recognised
-pubDate: 2026-12-07
+pubDate: 2026-12-08
 ---
 
 I'm good. The automatic response that starts conversations. Instinctive and delivered without energy.
