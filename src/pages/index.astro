@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
+import { HOME_TITLE, SITE_DESCRIPTION } from '../consts';
 import { getCollection } from 'astro:content';
 import SubscribeNote from '../components/SubscribeNote.astro';
 
@@ -10,7 +10,7 @@ const posts = (await getCollection('blog'))
 const latest = posts[0];
 ---
 
-<BaseLayout title={SITE_TITLE} description={SITE_DESCRIPTION} lang="en">
+<BaseLayout title={HOME_TITLE} description={SITE_DESCRIPTION} lang="en">
   <div class="home-content">
     <div class="intro">
       <h1>What I notice</h1>
