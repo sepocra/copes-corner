@@ -2,23 +2,61 @@
 // Import the global.css file here so that it is included on
 // all pages through the use of the <BaseHead /> component.
 import '../styles/global.css';
+import { SITE_TITLE } from '../consts';
 
 interface Props {
-	title: string;
-	description: string;
-	image?: string;
+  title: string;
+  description: string;
+  image?: string;
 }
 
-const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+const LINKEDIN_URL = 'https://www.linkedin.com/in/REPLACE-WITH-YOUR-PROFILE/';
 
-const { title, description, image = '/og-image.png' } = Astro.props;
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+const { title: rawTitle, description, image = '/og-image.png' } = Astro.props;
+
+// Add the site name to page titles unless it is already there.
+// The homepage title already contains it, so it is not doubled.
+const title = rawTitle.toLowerCase().includes(SITE_TITLE.toLowerCase())
+  ? rawTitle
+  : `${rawTitle} | ${SITE_TITLE}`;
+
+const siteURL = new URL('/', Astro.site).href;
+const isHome = Astro.url.pathname === '/';
+
+const person = {
+  '@type': 'Person',
+  name: 'Craig Copes',
+  url: siteURL,
+  sameAs: [LINKEDIN_URL],
+};
+
+const schema = isHome
+  ? {
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'WebSite',
+          name: SITE_TITLE,
+          alternateName: ['Copes Corner by Craig Copes'],
+          url: siteURL,
+          author: person,
+        },
+        person,
+      ],
+    }
+  : null;
 ---
 
 <!-- Global Metadata -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <meta name="generator" content={Astro.generator} />
+
+<!-- Icons (files live in /public) -->
+<link rel="icon" href="/favicon.ico" sizes="48x48" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
 <!-- Font preloads -->
 <link rel="preload" href="/fonts/atkinson-regular.woff" as="font" type="font/woff" crossorigin />
@@ -33,6 +71,7 @@ const { title, description, image = '/og-image.png' } = Astro.props;
 <meta name="description" content={description} />
 
 <!-- Open Graph / Facebook -->
+<meta property="og:site_name" content={SITE_TITLE} />
 <meta property="og:type" content="website" />
 <meta property="og:url" content={Astro.url} />
 <meta property="og:title" content={title} />
@@ -45,3 +84,6 @@ const { title, description, image = '/og-image.png' } = Astro.props;
 <meta property="twitter:title" content={title} />
 <meta property="twitter:description" content={description} />
 <meta property="twitter:image" content={new URL(image, Astro.url)} />
+
+<!-- Structured data (homepage only) -->
+{schema && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}
